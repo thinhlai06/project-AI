@@ -19,6 +19,9 @@
 | Kết quả build trong repo | `mobile/build`, `mobile/.dart_tool`, `mobile/android/.gradle` | ~1 GB | Đầu ra build | Không | `flutter clean`; không commit (đã bị `.gitignore` bỏ qua) |
 | Image và container Docker của server AI | image `medicheck-server:latest` (~1,5 GB), container `projectai-medicheck-server-1`; dữ liệu nằm trong ổ ảo của Docker Desktop | ~1,5 GB | Chạy server AI (ADR-017) | Có, khi demo | `docker compose down` rồi `docker rmi medicheck-server:latest` (image có tag riêng nên `--rmi local` không gỡ); chạy từ thư mục gốc repo; chỉ khi chủ máy đồng ý vì server dùng chung; build cache của Docker không nằm trong số liệu này |
 
+| Qoder CLI 1.1.106 (npm global, 2026-12-07, máy `c:/Code/project-AI`) | thư mục npm global (`npm root -g`; máy này: `C:/nodejs/node_modules/@qoder-ai/qodercli`); cấu hình và phiên đăng nhập ở `%USERPROFILE%/.qoder` | nhỏ (10 gói npm) | Luồng ai-workflow giao code cho Qoder | Chưa dùng được: tài khoản không có gói (403) | `npm uninstall -g @qoder-ai/qodercli`; xóa `%USERPROFILE%/.qoder` |
+| Phím tắt VS Code do Qoder thêm khi chạy lần đầu | `%APPDATA%/Code/User/keybindings.json` (shift+enter, ctrl+enter, alt+z…) | – | Qoder tự thêm, không do dự án cần | Không | Mở file, xóa các mục Qoder đã thêm |
+
 `sdkmanager` nằm ở `<Sdk>/cmdline-tools/latest/bin/sdkmanager.bat`, không có trong PATH.
 
 Ghi chú: ba biến môi trường người dùng `PATH` (có `D:/flutter/bin`), `PUB_CACHE`, `GRADLE_USER_HOME` đặt ở mức User. Một phiên Claude Code đang chạy không thấy biến mới đặt: phải mở phiên mới, hoặc đặt biến cho từng tiến trình (nếu thiếu `GRADLE_USER_HOME`, Gradle tạo thư mục trùng ở ổ C).
