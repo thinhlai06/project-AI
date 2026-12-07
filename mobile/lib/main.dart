@@ -1,31 +1,26 @@
-import 'package:http/http.dart' as http;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'features/settings/health_check_page.dart';
-
-// TODO(ST-04.3): replace by the real SCR-SETTINGS with server address and connection test; remove the temporary address constant
-const String _kDefaultServerAddress = 'http://10.0.2.2:8000';
+import 'app/router.dart';
+import 'app/theme.dart';
+import 'core/strings_vi.dart';
 
 void main() {
-  final client = http.Client();
-  runApp(MediCheckApp(
-      client: client, baseUri: Uri.parse(_kDefaultServerAddress)));
+  runApp(const ProviderScope(child: MediCheckApp()));
 }
 
-/// Khung app của ST-01.3; UI, theme và router thật sẽ có ở ST-02/ST-04.
-class MediCheckApp extends StatelessWidget {
-  const MediCheckApp({super.key, required this.client, required this.baseUri});
-
-  final http.Client client;
-  final Uri baseUri;
+/// Gốc app: theme từ token, chặn cỡ chữ 1,5×, router go_router (ST-02).
+class MediCheckApp extends ConsumerWidget {
+  const MediCheckApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: HealthCheckPage(
-        client: client,
-        baseUri: baseUri,
-      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
+      title: StringsVi.appName,
+      debugShowCheckedModeBanner: false,
+      theme: buildAppTheme(),
+      builder: clampTextScale,
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }

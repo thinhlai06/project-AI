@@ -1,11 +1,11 @@
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/tokens.dart';
 import '../../core/api/health_check.dart';
 import '../../core/strings_vi.dart';
 
 // TODO(ST-04.3): replace by the real SCR-SETTINGS with server address and connection test; remove the temporary address constant
-// TODO(ST-02.1): use design tokens for sizes
 class HealthCheckPage extends StatefulWidget {
   const HealthCheckPage({
     super.key,
@@ -74,7 +74,7 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
               label: StringsVi.checkConnection,
               button: true,
               child: SizedBox(
-                height: 56,
+                height: AppSpace.secondaryButtonHeight,
                 child: ElevatedButton(
                   onPressed: _checking ? null : _onPressed,
                   child: _checking
@@ -84,18 +84,18 @@ class _HealthCheckPageState extends State<HealthCheckPage> {
                         )
                       : const Text(
                           StringsVi.checkConnection,
-                          style: TextStyle(fontSize: 20),
+                          style: AppText.body,
                         ),
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpace.m),
             if (resultText != null)
               Semantics(
                 label: resultText,
                 child: Text(
                   resultText,
-                  style: const TextStyle(fontSize: 20),
+                  style: AppText.body,
                 ),
               ),
           ],
