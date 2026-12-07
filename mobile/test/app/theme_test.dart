@@ -61,18 +61,22 @@ void main() {
   group('clampTextScale', () {
     Future<double> scaleOf(WidgetTester tester, double system) async {
       late double seen;
-      await tester.pumpWidget(MediaQuery(
-        data: MediaQueryData(textScaler: TextScaler.linear(system)),
-        child: Builder(
-          builder: (context) => clampTextScale(
-            context,
-            Builder(builder: (inner) {
-              seen = MediaQuery.textScalerOf(inner).scale(10) / 10;
-              return const SizedBox.shrink();
-            }),
+      await tester.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(system)),
+          child: Builder(
+            builder: (context) => clampTextScale(
+              context,
+              Builder(
+                builder: (inner) {
+                  seen = MediaQuery.textScalerOf(inner).scale(10) / 10;
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
           ),
         ),
-      ));
+      );
       return seen;
     }
 

@@ -6,7 +6,9 @@ abstract final class AppColors {
   static const bg = Color(0xFFFFFFFF);
   static const surface = Color(0xFFF4F6F9); // thẻ, ô nhập
   static const text = Color(0xFF111111); // 18,9:1 trên nền trắng
-  static const textStrong2 = Color(0xFF4A4F57); // chữ trên nút bị khóa, nhãn tag
+  static const textStrong2 = Color(
+    0xFF4A4F57,
+  ); // chữ trên nút bị khóa, nhãn tag
   static const muted = Color(0xFF5F6672); // chữ phụ, 5,8:1
   static const outline = Color(0xFF767C86); // viền nút/ô nhập, 4,2:1
   static const divider = Color(0xFFDDE1E7); // chỉ trang trí
@@ -15,11 +17,15 @@ abstract final class AppColors {
   static const onPrimary = Color(0xFFFFFFFF);
   static const green = Color(0xFF187038); // chữ trắng 6,2:1
   static const greenTint = Color(0xFFE6F4EA);
-  static const yellow = Color(0xFF8F5600); // chữ trắng 6,0:1; trên yellowTint 5,5:1
+  static const yellow = Color(
+    0xFF8F5600,
+  ); // chữ trắng 6,0:1; trên yellowTint 5,5:1
   static const yellowTint = Color(0xFFFFF4D6);
   static const red = Color(0xFFB3261E); // chữ trắng 6,5:1
   static const redTint = Color(0xFFFCE8E6);
-  static const overlayYellow = Color(0xFFFFD479); // CHỈ nét đứt khoanh viên vàng trên ảnh
+  static const overlayYellow = Color(
+    0xFFFFD479,
+  ); // CHỈ nét đứt khoanh viên vàng trên ảnh
   static const scrimCamera = Color(0xD1000000); // đen 82%
   static const scrimFrame = Color(0x73000000); // đen 45%
   static const scrimDialog = Color(0x8C000000); // đen 55%
@@ -28,21 +34,50 @@ abstract final class AppColors {
 }
 
 abstract final class AppText {
-  static const _f = 'Roboto'; // font mặc định của Android; iOS dùng font hệ thống
+  static const _f =
+      'Roboto'; // font mặc định của Android; iOS dùng font hệ thống
   static const huge = TextStyle(
-      fontFamily: _f, fontSize: 34, height: 40 / 34, fontWeight: FontWeight.w700);
+    fontFamily: _f,
+    fontSize: 34,
+    height: 40 / 34,
+    fontWeight: FontWeight.w700,
+  );
   static const title = TextStyle(
-      fontFamily: _f, fontSize: 28, height: 34 / 28, fontWeight: FontWeight.w700);
+    fontFamily: _f,
+    fontSize: 28,
+    height: 34 / 28,
+    fontWeight: FontWeight.w700,
+  );
   static const cardTitle = TextStyle(
-      fontFamily: _f, fontSize: 24, height: 30 / 24, fontWeight: FontWeight.w700);
+    fontFamily: _f,
+    fontSize: 24,
+    height: 30 / 24,
+    fontWeight: FontWeight.w700,
+  );
   static const button = TextStyle(
-      fontFamily: _f, fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w700);
+    fontFamily: _f,
+    fontSize: 22,
+    height: 28 / 22,
+    fontWeight: FontWeight.w700,
+  );
   static const bodyStrong = TextStyle(
-      fontFamily: _f, fontSize: 20, height: 28 / 20, fontWeight: FontWeight.w700);
+    fontFamily: _f,
+    fontSize: 20,
+    height: 28 / 20,
+    fontWeight: FontWeight.w700,
+  );
   static const bodyMedium = TextStyle(
-      fontFamily: _f, fontSize: 20, height: 28 / 20, fontWeight: FontWeight.w500);
+    fontFamily: _f,
+    fontSize: 20,
+    height: 28 / 20,
+    fontWeight: FontWeight.w500,
+  );
   static const body = TextStyle(
-      fontFamily: _f, fontSize: 20, height: 28 / 20, fontWeight: FontWeight.w400);
+    fontFamily: _f,
+    fontSize: 20,
+    height: 28 / 20,
+    fontWeight: FontWeight.w400,
+  );
 }
 
 abstract final class AppSpace {
@@ -67,5 +102,6 @@ abstract final class AppSpace {
   static const statusCircleSmall = 64.0, statusCircleLarge = 112.0;
   static const statusIconSmall = 38.0, statusIconLarge = 64.0;
   static const strokeSolid = 4.0, strokeDashed = 4.0, strokeThick = 6.0;
+  static const badgeSize = 26.0, badgeSizeRed = 28.0; // huy hiệu trạng thái
   static const maxTextScale = 1.5;
 }

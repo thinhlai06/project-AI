@@ -26,7 +26,15 @@ void main() {
 
     // Tên màu của viên: không câu nào được gọi tên màu.
     const colors = [
-      'trắng', 'vàng', 'đỏ', 'xanh', 'hồng', 'nâu', 'tím', 'đen', 'cam',
+      'trắng',
+      'vàng',
+      'đỏ',
+      'xanh',
+      'hồng',
+      'nâu',
+      'tím',
+      'đen',
+      'cam',
     ];
     for (final c in colors) {
       test('no color word "$c"', () {
@@ -39,8 +47,9 @@ void main() {
   test('Vietnamese string literals live only in strings_vi.dart', () {
     // Ký tự chỉ có trong tiếng Việt (có dấu); chuỗi chứa chúng là câu hiển thị.
     final vi = RegExp(
-        '[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]',
-        caseSensitive: false);
+      '[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]',
+      caseSensitive: false,
+    );
     final single = RegExp(r"'([^'\\]|\\.)*'");
     final double = RegExp(r'"([^"\\]|\\.)*"');
     final offenders = <String>[];
@@ -65,20 +74,28 @@ void main() {
 
   group('messages', () {
     test('MSG-REMIND', () {
-      expect(StringsVi.msgRemind(Session.sang, 3),
-          'Đến giờ uống thuốc sáng, 3 viên.');
+      expect(
+        StringsVi.msgRemind(Session.sang, 3),
+        'Đến giờ uống thuốc sáng, 3 viên.',
+      );
     });
     test('MSG-TAKEN-ALREADY', () {
-      expect(StringsVi.msgTakenAlready(Session.sang, '7:05'),
-          'Cữ sáng đã uống lúc 7:05.');
+      expect(
+        StringsVi.msgTakenAlready(Session.sang, '7:05'),
+        'Cữ sáng đã uống lúc 7:05.',
+      );
     });
     test('MSG-TAKEN-OK', () {
-      expect(StringsVi.msgTakenOk(Session.toi, '20:10'),
-          'Đã ghi nhận cữ tối lúc 20:10.');
+      expect(
+        StringsVi.msgTakenOk(Session.toi, '20:10'),
+        'Đã ghi nhận cữ tối lúc 20:10.',
+      );
     });
     test('MSG-REPLACE-PRES', () {
-      expect(StringsVi.msgReplacePres('18/05/2020'),
-          'Đơn cũ (kê ngày 18/05/2020) sẽ kết thúc khi bác tạo lịch cho đơn này.');
+      expect(
+        StringsVi.msgReplacePres('18/05/2020'),
+        'Đơn cũ (kê ngày 18/05/2020) sẽ kết thúc khi bác tạo lịch cho đơn này.',
+      );
     });
     test('MSG-ROW-MISSING', () {
       expect(StringsVi.msgRowMissing(1), 'Còn thiếu 1 viên');
@@ -86,8 +103,10 @@ void main() {
     test('session names cover every session', () {
       for (final s in Session.values) {
         expect(StringsVi.sessionTitle(s), isNotEmpty);
-        expect(StringsVi.sessionLower(s),
-            StringsVi.sessionTitle(s).toLowerCase());
+        expect(
+          StringsVi.sessionLower(s),
+          StringsVi.sessionTitle(s).toLowerCase(),
+        );
       }
     });
   });
