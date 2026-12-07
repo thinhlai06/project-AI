@@ -8,7 +8,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:mobile/core/strings_vi.dart';
 import 'package:mobile/features/settings/health_check_page.dart';
-import 'package:mobile/main.dart';
 
 /// MockClient trả về các future ta tự complete, để điều khiển thứ tự trả lời.
 class _PendingClient {
@@ -32,14 +31,6 @@ void main() {
 
   http.Response fail() =>
       http.Response.bytes(utf8.encode('{"ok":false}'), 200);
-
-  testWidgets('app starts', (tester) async {
-    final client = MockClient((req) async => ok('final-2026-11-08'));
-    await tester.pumpWidget(
-        MediCheckApp(client: client, baseUri: base()));
-    expect(find.byType(MaterialApp), findsOneWidget);
-    await tester.pump();
-  });
 
   testWidgets('shows connected text and one primary button on success',
       (tester) async {

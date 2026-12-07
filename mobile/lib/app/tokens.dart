@@ -82,6 +82,7 @@ abstract final class AppText {
 
 abstract final class AppSpace {
   static const s = 8.0, m = 16.0, l = 24.0; // lề màn hình = 16
+  static const xs = 4.0; // khe nhỏ: icon cạnh chữ ở AppBar, góc huy hiệu
   static const touchMin = 48.0;
   static const primaryButtonHeight = 64.0,
       secondaryButtonHeight = 56.0,

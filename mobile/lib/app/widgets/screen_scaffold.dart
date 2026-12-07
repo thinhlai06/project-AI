@@ -135,7 +135,7 @@ class _TopBar extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: AppSpace.appBarHeight),
       child: Padding(
-        padding: const EdgeInsets.only(left: AppSpace.s / 2, right: AppSpace.s),
+        padding: const EdgeInsets.only(left: AppSpace.xs, right: AppSpace.s),
         child: Row(
           children: [
             if (onBack != null)
@@ -195,7 +195,7 @@ class _BarAction extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(icon, size: AppSpace.iconButton, color: AppColors.primary),
-                const SizedBox(width: AppSpace.s / 2),
+                const SizedBox(width: AppSpace.xs),
                 Flexible(
                   child: Text(
                     label,

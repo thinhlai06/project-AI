@@ -83,7 +83,7 @@ class StatusBadge extends StatelessWidget {
             color: style.tint,
             borderRadius: BorderRadius.circular(AppSpace.radiusBox),
           ),
-          padding: EdgeInsets.all(style.strokeWidth + AppSpace.s / 2),
+          padding: EdgeInsets.all(style.strokeWidth + AppSpace.xs),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -92,7 +92,7 @@ class StatusBadge extends StatelessWidget {
                 height: square,
                 decoration: BoxDecoration(
                   color: style.color,
-                  borderRadius: BorderRadius.circular(AppSpace.s / 2),
+                  borderRadius: BorderRadius.circular(AppSpace.xs),
                 ),
                 child: Icon(
                   style.icon,
