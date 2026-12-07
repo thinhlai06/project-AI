@@ -76,6 +76,8 @@ abstract final class AppSpace {
 }
 ```
 
+Token bổ sung ở ST-02 (lấy từ số đo ở mục 4, đặt trong `AppColors`/`AppSpace`): `onPrimary #FFFFFF`; `buttonGap 12`, `iconGap 10`, `borderButton 2`, `dividerThickness 1`, `iconButton 28`, `iconStatus 22`, `spinnerSize 104` / `spinnerStroke 10`, `statusCircleSmall 64` / `statusCircleLarge 112`, `statusIconSmall 38` / `statusIconLarge 64`, `strokeSolid 4` / `strokeDashed 4` / `strokeThick 6`, `maxTextScale 1.5`. Theme ở `mobile/lib/app/theme.dart`.
+
 Từ ST-01 dự án dùng `package:material_ui/material_ui.dart` (ADR-019); `package:flutter/material.dart` đã deprecated.
 
 - Cỡ chữ người dùng phải đọc **không nhỏ hơn 20**. Chỉ có hai ngoại lệ: chữ trong bảng phiếu đơn gửi người thân (≥ 32 trên ảnh rộng 1080 px) và các chú thích thiết kế (không có trong app).
