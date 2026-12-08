@@ -257,8 +257,8 @@ class PillVerifier:
         if p["reason"] == "not_in_prescription":
             return "Viên này không khớp thuốc nào trong đơn, hãy kiểm vỏ hộp trước khi uống."
         if p["reason"] == "not_checkable":
-            return "App chưa kiểm được thuốc này bằng hình, hãy kiểm theo vỏ hộp."
-        return "App chưa xác nhận được viên này, hãy kiểm vỏ hộp."
+            return "Chưa kiểm được thuốc này bằng hình, hãy kiểm theo vỏ hộp."
+        return "Chưa xác nhận được viên này, hãy kiểm vỏ hộp."
 
     @staticmethod
     def summary(res: dict, quality_issue=None) -> str:
@@ -271,16 +271,16 @@ class PillVerifier:
         parts = []
         st = [p["status"] for p in res["pills"]]
         if res["status"] == "partial":
-            parts.append(f"{st.count('green')} viên khớp {cu}. Có thuốc app chưa kiểm được bằng hình, hãy kiểm theo vỏ hộp.")
+            parts.append(f"{st.count('green')} viên khớp {cu}. Có thuốc chưa kiểm được bằng hình, hãy kiểm theo vỏ hộp.")
         else:
             if st.count("red"):
                 parts.append(f"Có {st.count('red')} viên không đúng, hãy bỏ ra.")
             if st.count("yellow"):
-                parts.append(f"Có {st.count('yellow')} viên app chưa xác nhận được.")
+                parts.append(f"Có {st.count('yellow')} viên chưa xác nhận được.")
             for m in res["missing"]:
                 parts.append(f"Còn thiếu {m['count']} viên {m['name']}.")
             if not parts:
-                parts.append("App chưa xác nhận được cữ này, hãy kiểm vỏ hộp.")
+                parts.append("Chưa xác nhận được cữ này, hãy kiểm vỏ hộp.")
             if quality_issue == "dark":
                 parts.append("Ảnh hơi tối, hãy bật đèn rồi chụp lại.")
             elif quality_issue == "blurry":
