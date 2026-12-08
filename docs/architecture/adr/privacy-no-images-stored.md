@@ -1,6 +1,6 @@
 # ADR-012: Không lưu ảnh và thông tin định danh
 
-- **Trạng thái:** Bị thay thế bởi ADR-016 (2026-11-15)
+- **Trạng thái:** Đã chấp nhận (áp dụng lại theo ADR-020, 2026-11-27)
 - **Ngày:** 2026-11-03
 - **Người quyết:** nhóm sản phẩm
 

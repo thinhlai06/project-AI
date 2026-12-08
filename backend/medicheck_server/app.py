@@ -3,7 +3,7 @@
     pip install -r backend/requirements.txt
     uvicorn backend.medicheck_server.app:app --host 0.0.0.0 --port 8000
 
-Interactive API docs: http://<host>:8000/docs. Contract: backend/API.md.
+Web client: http://<host>:8000 (files in backend/web). Interactive API docs: /docs. Contract: backend/API.md.
 Environment: MEDICHECK_MODEL_DIR (default out/onnx_final), MEDICHECK_LOOKUP (default <model dir>/lookup_name_classes.csv),
 MEDICHECK_THREADS (default 4).
 """
@@ -14,6 +14,7 @@ from contextlib import asynccontextmanager
 from typing import List, Literal, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError
 
 from .infer import Line, PillVerifier
@@ -21,6 +22,7 @@ from .ocr import PrescriptionReader
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MODEL_DIR = os.environ.get("MEDICHECK_MODEL_DIR", os.path.join(ROOT, "out", "onnx_final"))
+WEB_DIR = os.path.join(ROOT, "backend", "web")
 LOOKUP = os.environ.get("MEDICHECK_LOOKUP")  # default: lookup_name_classes.csv next to the models
 STATE = {}
 
@@ -172,3 +174,7 @@ def parse_prescription(file: UploadFile = File(..., description="Prescription im
         return STATE["reader"].read(data, file.filename or "")
     except Exception as e:
         raise HTTPException(400, f"cannot read prescription: {type(e).__name__}")
+
+
+# the web client; mounted last so that the API routes above take precedence
+app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

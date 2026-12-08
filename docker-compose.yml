@@ -1,6 +1,6 @@
 # Start the AI server:  docker compose up --build
 # Stop:                 docker compose down
-# The Android emulator reaches it at http://10.0.2.2:8000, a real phone at http://<laptop IP>:8000
+# Open http://localhost:8000/docs; other devices on the same network use http://<laptop IP>:8000
 services:
   medicheck-server:
     build: .

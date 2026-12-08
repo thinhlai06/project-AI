@@ -9,7 +9,7 @@
 | | |
 |---|---|
 | **Dùng cho** | Kiểm các viên của một cữ có khớp đơn BHYT không (danh mục đóng VAIPE); đọc đơn BHYT bệnh viện (2 mẫu VAIPE) thành dòng thuốc và lịch |
-| **Người dùng** | Người cao tuổi tự dùng, qua app có màn xác nhận và lối thoát "kiểm vỏ hộp" |
+| **Người dùng** | Người cao tuổi hoặc người nhà, qua giao diện web có bước xác nhận đơn và lối thoát "kiểm vỏ hộp" |
 | **Không dùng cho** | Thay dược sĩ; kiểm thuốc ngoài 138 tên; kiểm hàm lượng; đơn ngoài 2 mẫu VAIPE; quyết định lâm sàng; chẩn đoán |
 
 ## 2. Thành phần và file

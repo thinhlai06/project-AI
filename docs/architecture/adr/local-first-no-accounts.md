@@ -1,6 +1,6 @@
 # ADR-003: Dữ liệu cục bộ, không tài khoản, server không database
 
-- **Trạng thái:** Đã chấp nhận
+- **Trạng thái:** Bị thay thế một phần bởi ADR-020 (phần dữ liệu trên điện thoại hết hiệu lực)
 - **Ngày:** 2026-11-03
 - **Người quyết:** phụ trách AI, nhóm mobile
 
@@ -10,7 +10,7 @@ Một người dùng trên một máy; nhắc thuốc phải chạy khi mất m�
 
 ## Quyết định
 
-- Dữ liệu ở **SQLite trên điện thoại** qua `drift` (truy vấn kiểu an toàn, có migration). Schema: [../erd.md](../erd.md).
+- Dữ liệu ở **SQLite trên điện thoại** qua `drift` (truy vấn kiểu an toàn, có migration).
 - Không đăng ký, không đăng nhập, không đồng bộ đám mây.
 - Server **không trạng thái**: không database; danh mục, trọng số và cấu hình là file có phiên bản, nạp khi khởi động.
 

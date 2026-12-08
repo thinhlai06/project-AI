@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Đối chiếu thuốc với đơn qua ảnh.">
+  <meta name="theme-color" content="#0f5f52">
+  <title>MediCheck VN</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <button type="button" class="brand" id="home" aria-label="MediCheck VN, về trang đầu">
+        <img src="icon.svg" alt="" width="40" height="40">
+        <span>MediCheck <b>VN</b></span>
+      </button>
+      <nav aria-label="Các bước">
+        <ol class="steps" id="steps"></ol>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="view" tabindex="-1"></main>
+
+  <footer class="wrap foot">
+    <p><strong>Công cụ hỗ trợ đối chiếu với đơn, không thay thế dược sĩ.</strong></p>
+    <p>Chỉ kiểm được các thuốc trong danh mục <span id="catalog-size">…</span> tên. Không kiểm hàm lượng. Ảnh và đơn không được lưu: tải lại trang là mất.</p>
+  </footer>
+
+  <noscript><p class="wrap">Trang này cần bật JavaScript.</p></noscript>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

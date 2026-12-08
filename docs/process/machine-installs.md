@@ -1,7 +1,8 @@
 # Những gì đã cài hoặc tạo trên máy khi làm dự án
 
 > **Trả lời câu hỏi:** khi làm app, các phiên AI (Claude Code, subagent, Qoder) đã cài hoặc tạo gì ngoài thư mục repo, vì sao cần, và gỡ thế nào khi không dùng nữa.
-> Cập nhật: 2026-11-16 · Đường dẫn viết bằng `%USERPROFILE%`, `%LOCALAPPDATA%` và dấu `/`. File này là danh sách **chung** cho mọi máy; bản kiểm kê đầy đủ của từng máy (đường dẫn thật, dung lượng, việc đã dọn, đồ của các phiên AI trước) giữ cục bộ, không commit.
+> Từ 27/11/2026 dự án bỏ app Flutter ([ADR-020](../architecture/adr/web-instead-of-mobile-app.md)): các mục dành cho app không còn cần, gỡ theo cột cuối khi chủ máy muốn lấy lại dung lượng.
+> Cập nhật: 2026-11-28 · Đường dẫn viết bằng `%USERPROFILE%`, `%LOCALAPPDATA%` và dấu `/`. File này là danh sách **chung** cho mọi máy; bản kiểm kê đầy đủ của từng máy (đường dẫn thật, dung lượng, việc đã dọn, đồ của các phiên AI trước) giữ cục bộ, không commit.
 
 ## 1. Cài hoặc tạo khi làm app Flutter
 
